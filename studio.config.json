@@ -1,0 +1,9 @@
+{
+  "client": "{{CLIENT_NAME}}",
+  "domain": "{{CLIENT_DOMAIN}}",
+  "brand": { "primary": "{{HEX}}", "secondary": "{{HEX}}" },
+  "skillPrefix": "",
+  "stack": { "python": true, "n8n": true, "database": false, "web": false },
+  "mcps": { "n8n": true, "supabase": false, "slack": false, "asana": false, "google": false },
+  "upstream": "https://github.com/valenzuelajustinejurel/studio-kit.git"
+}
