@@ -56,13 +56,35 @@ can do here.
 | New database table/column | `registry/data.md` → `registry/contracts.md` |
 | New cross-system connection | `registry/contracts.md` FIRST, then build |
 | A durable fact about the client/org | a `memory/` file + one line in `memory/MEMORY.md` |
+| A durable fact about the operator, portable across clients | `memory/personal/` (see `working-style.md`) |
 | A repeatable how-to | a skill in `.claude/skills/` |
 
 ## Continuous learning
 
-At the end of substantive work, run `/learn` (capture). Weekly, run `/learn garden`
-(prune). Never duplicate what's already in `registry/`, git, or this file. Keep
-`memory/MEMORY.md` a thin one-line index.
+Capture is two-stage and partly enforced by hooks, not just instructions:
+
+1. **Real-time** — say `noted: <fact>` during any session; a Stop hook harvests it
+   into `memory/DRAFT.md` automatically, so it lands even if the session ends
+   abruptly and nobody reviews the turn.
+2. **Distill** — run `/learn` to process `memory/DRAFT.md` into a proper
+   `memory/<slug>.md` file + `MEMORY.md` line, a skill, or a `registry/` entry,
+   announcing `distilled:` / `updated:` / `pruned:` per item (`noted:` is reserved
+   for stage 1 only — never reuse it to announce a completed write).
+
+A SessionStart hook re-surfaces anything still pending in `DRAFT.md` at the top of
+the next session; a PreCompact hook nudges you to distill before context is lost.
+Weekly, run `/learn garden` to prune. Never duplicate what's already in `registry/`,
+git, or this file. Keep `memory/MEMORY.md` a thin one-line index.
+
+`memory/personal/` is the one client-agnostic layer in `memory/` — the operator's own
+working style, meant to travel between client repos built from this kit.
+
+## Scratch cleanup
+
+A SessionStart hook (`clean-scratch.mjs`) prunes known-ephemeral, regenerable
+artifacts past an age threshold — stale `.superpowers/sdd/` review scratch (>7 days)
+and old `projects/**/screenshots/` verification shots (>14 days). It never touches
+source, docs, `memory/`, or `registry/`.
 
 ## Stack
 

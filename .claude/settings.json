@@ -1,10 +1,15 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "bash .claude/hooks/session-start.sh" } ] }
+      { "hooks": [ { "type": "command", "command": "bash .claude/hooks/session-start.sh" } ] },
+      { "hooks": [ { "type": "command", "command": "node .claude/hooks/surface-draft.mjs" } ] },
+      { "hooks": [ { "type": "command", "command": "node .claude/hooks/clean-scratch.mjs" } ] }
     ],
     "PreCompact": [
       { "hooks": [ { "type": "command", "command": "bash .claude/hooks/pre-compact.sh" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node .claude/hooks/harvest-noted.mjs" } ] }
     ]
   }
 }

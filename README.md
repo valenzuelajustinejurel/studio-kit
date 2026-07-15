@@ -68,6 +68,8 @@ You're done. From now on, every session: open the repo → it self-briefs → yo
 | `.claude/skills/` | The commands: start, learn, brief, eod, new-client, preflight, update-kit |
 | `.claude/agents/` | Subagents: drift-auditor, memory-gardener |
 | `memory/MEMORY.md` | Durable facts about this client (thin index) |
+| `memory/DRAFT.md` | Pending `noted:` captures awaiting distillation (auto-written by a hook) |
+| `memory/personal/` | The operator's own working style — portable across client repos |
 | `registry/` | Source-of-truth docs: automations, data, contracts |
 | `projects/` | The actual client work (python/, n8n/) |
 | `reports/` | Executive summaries + meeting briefs |
