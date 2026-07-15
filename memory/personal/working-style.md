@@ -12,10 +12,6 @@ about this client. Everything else in `memory/` is client-specific and stays beh
 when this kit gets reused for a different client; this file is meant to travel with
 the operator instead. It ships empty on purpose — do not invent content here.
 
-Note: `/update-kit` currently excludes all of `memory/` (including this file) from
-its sync, so filling this in on one client repo does not automatically carry it to
-the next. Copy it forward by hand until/unless that's changed.
-
 Fill in with your own durable preferences as you notice them, one bullet each, e.g.:
 
 - **Communication style** — [fill in: decisive vs. exploratory, terse vs. detailed, when to flag risk inline vs. save it for a summary]
